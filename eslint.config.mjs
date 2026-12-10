@@ -8,6 +8,12 @@ export default defineConfig(
   { ignores: ['dist/', '.astro/', 'node_modules/', 'src/components/ui/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    rules: {
+      // `const { a, ...rest } = obj` to drop fields is fine
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
+  },
   // .astro files: Astro rules + accessibility (jsx-a11y rules adapted to Astro)
   ...astro.configs['flat/recommended'],
   ...astro.configs['flat/jsx-a11y-recommended'],

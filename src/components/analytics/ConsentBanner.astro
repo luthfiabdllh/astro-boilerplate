@@ -1,0 +1,132 @@
+---
+import { ANALYTICS_PROVIDER, GA4_MEASUREMENT_ID } from 'astro:env/client';
+import type { Locale } from '@/i18n/config';
+import { localizedPath, useTranslations } from '@/i18n/utils';
+
+/**
+ * GA4 only: asks before any Google request (Consent Mode v2, basic mode).
+ * Accept and Decline are equally prominent; the choice is stored in
+ * localStorage and can be changed from the footer ("Cookie settings").
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const enabled = !import.meta.env.DEV && ANALYTICS_PROVIDER === 'ga4' && !!GA4_MEASUREMENT_ID;
+---
+
+{enabled && (
+  <section
+    id="consent-banner"
+    aria-labelledby="consent-title"
+    hidden
+    class="bg-card fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border p-5 shadow-xl"
+  >
+    <h2 id="consent-title" class="font-semibold">
+      {t('consent.title')}
+    </h2>
+    <p class="text-muted-foreground mt-2 text-sm">
+      {t('consent.body')}{' '}
+      <a
+        href={localizedPath('/legal/privacy', locale)}
+        class="text-foreground underline underline-offset-4"
+      >
+        {t('form.consentLink')}
+      </a>
+    </p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button
+        type="button"
+        data-consent="denied"
+        class="border-input hover:bg-secondary rounded-md border px-4 py-2 text-sm font-medium"
+      >
+        {t('consent.reject')}
+      </button>
+      <button
+        type="button"
+        data-consent="granted"
+        class="border-input hover:bg-secondary rounded-md border px-4 py-2 text-sm font-medium"
+      >
+        {t('consent.accept')}
+      </button>
+    </div>
+  </section>
+)}
+
+<script>
+  import { ANALYTICS_PROVIDER, GA4_MEASUREMENT_ID } from 'astro:env/client';
+
+  const KEY = 'analytics-consent';
+  type Choice = 'granted' | 'denied';
+  const w = window as unknown as Record<string, unknown> & {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  function read(): Choice | null {
+    try {
+      const value = localStorage.getItem(KEY);
+      return value === 'granted' || value === 'denied' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function loadGa4(id: string) {
+    if (w.gtag) return;
+    w.dataLayer = w.dataLayer ?? [];
+    w.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments);
+    };
+    w.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
+
+  function apply(choice: Choice, id: string) {
+    w[`ga-disable-${id}`] = choice === 'denied';
+    if (choice === 'granted') loadGa4(id);
+    else w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+  }
+
+  const banner = document.getElementById('consent-banner');
+  const id = GA4_MEASUREMENT_ID;
+  if (banner && id && ANALYTICS_PROVIDER === 'ga4') {
+    const stored = read();
+    if (stored) apply(stored, id);
+    else banner.hidden = false;
+
+    banner.addEventListener('click', (event) => {
+      const choice = (event.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset
+        .consent as Choice | undefined;
+      if (!choice) return;
+      try {
+        localStorage.setItem(KEY, choice);
+      } catch {
+        // Private mode: the choice lasts for this page only
+      }
+      apply(choice, id);
+      banner.hidden = true;
+    });
+
+    // "Cookie settings" in the footer reopens the banner
+    document.querySelectorAll('[data-consent-open]').forEach((button) =>
+      button.addEventListener('click', () => {
+        banner.hidden = false;
+        banner.querySelector<HTMLElement>('[data-consent]')?.focus();
+      }),
+    );
+  }
+</script>

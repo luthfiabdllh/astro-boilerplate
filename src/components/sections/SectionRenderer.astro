@@ -57,6 +57,6 @@ const needsHiddenH1 = first && ['logos', 'stats'].includes(first.type);
     case 'cta':
       return <Cta section={section} index={index} level={level} locale={locale} />;
     case 'contact':
-      return <Contact section={section} index={index} level={level} site={site} />;
+      return <Contact section={section} index={index} level={level} site={site} locale={locale} />;
   }
 })}

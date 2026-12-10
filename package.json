@@ -22,7 +22,6 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
-    "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter": "^5.2.8",
@@ -33,6 +32,7 @@
     "clsx": "^2.1.1",
     "lucide": "^1.89.0",
     "lucide-react": "^1.14.0",
+    "nodemailer": "^10.6.6",
     "radix-ui": "^1.4.3",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
@@ -47,6 +47,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^10.16.0",

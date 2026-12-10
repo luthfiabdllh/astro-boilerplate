@@ -1,5 +1,8 @@
 ---
 import Icon from '@/components/Icon.astro';
+import ContactForm from '@/components/islands/ContactForm';
+import type { Locale } from '@/i18n/config';
+import { localizedPath, useTranslations } from '@/i18n/utils';
 import type { SiteData, Section } from '@/lib/content';
 import SectionHeading from './SectionHeading.astro';
 
@@ -8,8 +11,10 @@ type Props = {
   index: number;
   level?: 1 | 2;
   site: SiteData;
+  locale: Locale;
 };
-const { section, index, level, site } = Astro.props;
+const { section, index, level, site, locale } = Astro.props;
+const t = useTranslations(locale);
 const headingId = `section-${index}-title`;
 ---
 
@@ -41,12 +46,21 @@ const headingId = `section-${index}-title`;
       </ul>
     </div>
     <div class="bg-card rounded-2xl border p-6 sm:p-8">
-      <!-- The lead form (React island) is mounted here — phase A3 -->
-      <slot>
-        <a href={`mailto:${site.contact.email}`} class="text-primary font-medium hover:underline">
-          {site.contact.email}
-        </a>
-      </slot>
+      <ContactForm
+        client:visible
+        locale={locale}
+        privacyHref={localizedPath('/legal/privacy', locale)}
+        email={site.contact.email}
+        labelledBy={headingId}
+      />
+      <noscript>
+        <p class="text-sm">
+          {t('form.noscript')}{' '}
+          <a href={`mailto:${site.contact.email}`} class="text-primary font-medium underline">
+            {site.contact.email}
+          </a>
+        </p>
+      </noscript>
     </div>
   </div>
 </section>

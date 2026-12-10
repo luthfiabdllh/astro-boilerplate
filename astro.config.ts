@@ -1,5 +1,4 @@
 import node from '@astrojs/node';
-import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -33,8 +32,6 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale, locales: localeTags },
     }),
-    // Third-party analytics scripts run in a web worker (see components/analytics)
-    partytown({ config: { forward: ['dataLayer.push', 'gtag'] } }),
   ],
 
   env: {
@@ -71,13 +68,15 @@ export default defineConfig({
       }),
       TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
 
-      // ── Server (read at runtime by the lead action and /health) ──────────
+      // ── Server: `access: 'secret'` = read from the environment at runtime ──
+      // (server "public" values would be frozen into the build — wrong for a
+      // Docker image configured per environment)
       /** Comma-separated: log, email, webhook, nest. */
-      LEAD_DESTINATIONS: envField.string({ context: 'server', access: 'public', default: 'log' }),
+      LEAD_DESTINATIONS: envField.string({ context: 'server', access: 'secret', default: 'log' }),
       /** Lead form submissions per IP per 10 minutes. */
       LEAD_RATE_LIMIT: envField.number({
         context: 'server',
-        access: 'public',
+        access: 'secret',
         int: true,
         default: 5,
       }),
@@ -85,24 +84,31 @@ export default defineConfig({
       /** `opportunistic` only for a mail catcher without TLS (Mailpit). */
       SMTP_STARTTLS: envField.enum({
         context: 'server',
-        access: 'public',
+        access: 'secret',
         values: ['required', 'opportunistic'],
         optional: true,
       }),
-      LEAD_EMAIL_FROM: envField.string({ context: 'server', access: 'public', optional: true }),
-      LEAD_EMAIL_TO: envField.string({ context: 'server', access: 'public', optional: true }),
+      LEAD_EMAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      LEAD_EMAIL_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       LEAD_WEBHOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       LEAD_WEBHOOK_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      /** `json` (signed, for n8n/Make/Zapier/Apps Script) or `slack` (Incoming Webhook message). */
+      LEAD_WEBHOOK_FORMAT: envField.enum({
+        context: 'server',
+        access: 'secret',
+        values: ['json', 'slack'],
+        default: 'json',
+      }),
       NEST_API_URL: envField.string({
         context: 'server',
-        access: 'public',
+        access: 'secret',
         url: true,
         optional: true,
       }),
       LEADS_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       TURNSTILE_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
       /** Set by the release build (Docker build arg); reported by /health. */
-      APP_VERSION: envField.string({ context: 'server', access: 'public', default: 'dev' }),
+      APP_VERSION: envField.string({ context: 'server', access: 'secret', default: 'dev' }),
     },
   },
 

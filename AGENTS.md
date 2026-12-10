@@ -13,7 +13,7 @@ npm run lint && npm run format:check && npm run check && npm run build
 ## Runtime
 
 - Node 24 (`.nvmrc`). Astro 7 needs Node ≥ 22.23.4.
-- **Env:** every variable is declared in `astro.config.ts` → `env.schema` and read through `astro:env/client` / `astro:env/server` — never `import.meta.env` or `process.env` in `src/`. Add new variables to the schema **and** `.env.example`. Public (`context: 'client'`) values are inlined at build time.
+- **Env:** every variable is declared in `astro.config.ts` → `env.schema` and read through `astro:env/client` / `astro:env/server` — never `import.meta.env` or `process.env` in `src/`. Add new variables to the schema **and** `.env.example`. Client (`context: 'client'`, public) values are inlined at build time. **Server variables use `access: 'secret'`** — the only kind read at runtime; a server `public` value would be frozen into the build and ignore the container's environment.
 - `SITE_URL` is also read in `astro.config.ts` (for `site`), via Vite's `loadEnv`.
 
 ## Structure
@@ -37,6 +37,23 @@ npm run lint && npm run format:check && npm run check && npm run build
 - Images: put them in `src/assets/` and reference them relative to the YAML file; `<Image />` optimizes them. Astro 7 does not rasterize SVGs (`image.dangerouslyProcessSVG` off): the OG image is a PNG (`og.svg` is its editable source).
 - Theme: colors/radius in `src/styles/theme.css` (light + `prefers-color-scheme: dark`); keep text/background pairs at WCAG AA.
 - SEO is automatic: title template, canonical, hreflang + `x-default`, Open Graph/Twitter, JSON-LD (Organization + WebSite on the home page, FAQPage from FAQ sections), sitemap, robots. `SITE_INDEXABLE=false` → `Disallow: /` + `noindex`.
+
+## Lead form
+
+- The only server code besides `/health`: the `contact.submit` Astro Action (`src/actions/index.ts`), called by the `ContactForm.tsx` island (`client:visible`). Pages stay static.
+- Pipeline: Zod input (`src/lib/leads/schema.ts`) → honeypot (`website`: fake success, nothing sent) → per-IP rate limit (`LEAD_RATE_LIMIT` per 10 min, in memory) → Turnstile when `TURNSTILE_SECRET` is set → `deliverLead()` to every destination in `LEAD_DESTINATIONS` (success if at least one succeeds; failures are logged without the lead's content).
+- Destinations (`src/lib/leads/destinations/`): `log` (dev only — prints personal data), `email` (SMTP, Reply-To = visitor, STARTTLS required except to localhost), `webhook` (`json`: `X-Signature: sha256=HMAC(secret, "<X-Signature-Timestamp>.<body>")`; or `slack`), `nest` (`POST {NEST_API_URL}/leads` + `X-Api-Key`, forwards the visitor IP). Add one: implement `LeadDestination`, register it in `src/lib/leads/config.ts`.
+- The submit button is disabled until the island hydrates — a click before that would submit natively (GET, fields in the URL).
+- Field errors are mapped to localized text in the island (`form.invalid.<field>` in `src/i18n/ui.ts`); the schema's own messages are not shown.
+
+## Analytics
+
+- `ANALYTICS_PROVIDER` (build time): `none` | `plausible` | `umami` (cookie-free, loaded directly) | `ga4` (loaded **only after consent**: `ConsentBanner.astro`, Accept/Decline equally prominent, choice in `localStorage`, "Cookie settings" in the footer). Nothing loads in `astro dev`.
+- Conversions: the form dispatches `lead:submitted` → `generate_lead` (GA4), `Lead` (Plausible), `lead_submitted` (Umami) in `Analytics.astro`.
+
+## E2E selectors (contract)
+
+Form fields by label (`Nama`/`Name`, `Email kerja`/`Work email`, `Pesan`/`Message`, the consent checkbox), the form by its section heading, `[data-testid=contact-success]`, `[data-testid=contact-error]`, the menu button `#mobile-menu-button`, the consent region (`Cookie analitik` / `Analytics cookies`) and `[data-consent-open]`.
 
 ## Astro 7 notes
 

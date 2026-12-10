@@ -1,5 +1,8 @@
 ---
 import '@/styles/global.css';
+import { ANALYTICS_PROVIDER, GA4_MEASUREMENT_ID } from 'astro:env/client';
+import Analytics from '@/components/analytics/Analytics.astro';
+import ConsentBanner from '@/components/analytics/ConsentBanner.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Seo from '@/components/seo/Seo.astro';
@@ -21,6 +24,7 @@ interface Props {
 const { locale, title, description, alternates = {}, jsonLd, type, noindex } = Astro.props;
 const site = await getSite(locale);
 const t = useTranslations(locale);
+const cookieSettings = !import.meta.env.DEV && ANALYTICS_PROVIDER === 'ga4' && !!GA4_MEASUREMENT_ID;
 ---
 
 <!doctype html>
@@ -41,6 +45,7 @@ const t = useTranslations(locale);
       type={type}
       noindex={noindex}
     />
+    <Analytics />
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground flex min-h-dvh flex-col font-sans antialiased">
@@ -54,6 +59,15 @@ const t = useTranslations(locale);
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer site={site} locale={locale} />
+    <Footer site={site} locale={locale}>
+      {cookieSettings && (
+        <li slot="legal-extra">
+          <button type="button" data-consent-open class="hover:text-foreground">
+            {t('consent.settings')}
+          </button>
+        </li>
+      )}
+    </Footer>
+    <ConsentBanner locale={locale} />
   </body>
 </html>
