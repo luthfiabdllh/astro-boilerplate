@@ -2,7 +2,7 @@
 
 Template landing page dengan **Astro 7**: halaman di-render statis (cepat dan murah), form lead berjalan di server lewat Astro Actions, konten dikelola di repo (Content Collections), multi-bahasa (id/en), SEO, dan analytics opsional dengan consent.
 
-> Status: fase **A1–A3** selesai (fondasi, konten & section, SEO, i18n, form lead, analytics + consent). Modul leads di Nest, test, Docker, dan CI menyusul (A4–A5). Lihat `AGENTS.md` untuk konvensi.
+> Status: fase **A1–A4** selesai (fondasi, konten & section, SEO, i18n, form lead, analytics + consent, tujuan `nest` → modul leads nest-boilerplate). Test, Docker, dan CI menyusul (A5). Lihat `AGENTS.md` untuk konvensi.
 
 ## Mulai
 
