@@ -1,0 +1,75 @@
+---
+import { getImage } from 'astro:assets';
+import { SITE_INDEXABLE } from 'astro:env/client';
+import { defaultLocale, localeTags, type Locale } from '@/i18n/config';
+import type { SiteData } from '@/lib/content';
+
+interface Props {
+  site: SiteData;
+  locale: Locale;
+  /** Page title; the home page passes none and shows the plain site name. */
+  title?: string;
+  description: string;
+  /** Path of this page in every locale it exists in (hreflang). */
+  alternates?: Partial<Record<Locale, string>>;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  /** Error pages: no canonical, never indexed. */
+  noindex?: boolean;
+}
+
+const {
+  site,
+  locale,
+  title,
+  description,
+  alternates = {},
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// 1200×630 PNG/JPG (social networks don't accept SVG); Astro adds a content hash
+const og = await getImage({ src: site.ogImage, width: 1200, height: 630 });
+const ogImage = new URL(og.src, Astro.site).href;
+const otherLocales = Object.entries(alternates).filter(([l]) => l !== locale);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{(noindex || !SITE_INDEXABLE) && <meta name="robots" content="noindex, nofollow" />}
+
+{Object.entries(alternates).map(([l, path]) => (
+  <link rel="alternate" hreflang={localeTags[l as Locale]} href={new URL(path, Astro.site).href} />
+))}
+{alternates[defaultLocale] && (
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href={new URL(alternates[defaultLocale], Astro.site).href}
+  />
+)}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
+{otherLocales.map(([l]) => (
+  <meta property="og:locale:alternate" content={localeTags[l as Locale].replace('-', '_')} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{jsonLd.map((data) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+))}

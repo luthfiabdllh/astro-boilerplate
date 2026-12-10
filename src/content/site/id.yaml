@@ -1,0 +1,35 @@
+# Data situs (Bahasa Indonesia). Path gambar relatif terhadap file ini.
+name: Nimbus
+description: Nimbus mengubah data produk Anda menjadi dasbor yang dipahami seluruh tim — tanpa SQL, tanpa menunggu tim data.
+logo: ../../assets/brand/logo.svg
+titleTemplate: '%s — Nimbus'
+ogImage: ../../assets/brand/og.png # 1200×630; source: og.svg
+nav:
+  - { label: Fitur, href: '/#fitur' }
+  - { label: Harga, href: /pricing }
+  - { label: Pelanggan, href: '/#pelanggan' }
+  - { label: FAQ, href: '/#faq' }
+navCta: { label: Hubungi kami, href: '/#kontak' }
+footer:
+  tagline: Analitik produk yang dipahami seluruh tim.
+  columns:
+    - title: Produk
+      links:
+        - { label: Fitur, href: '/#fitur' }
+        - { label: Harga, href: /pricing }
+        - { label: FAQ, href: '/#faq' }
+    - title: Perusahaan
+      links:
+        - { label: Pelanggan, href: '/#pelanggan' }
+        - { label: Kontak, href: '/#kontak' }
+  legal:
+    - { label: Kebijakan privasi, href: /legal/privacy }
+    - { label: Syarat layanan, href: /legal/terms }
+contact:
+  email: halo@nimbus.example
+  phone: '+62 21 0000 0000'
+  address: Jakarta, Indonesia
+social:
+  - { platform: linkedin, url: 'https://www.linkedin.com/company/example' }
+  - { platform: x, url: 'https://x.com/example' }
+  - { platform: github, url: 'https://github.com/example' }

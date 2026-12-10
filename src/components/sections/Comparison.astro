@@ -1,0 +1,59 @@
+---
+import Icon from '@/components/Icon.astro';
+import type { Locale } from '@/i18n/config';
+import type { Section } from '@/lib/content';
+import SectionHeading from './SectionHeading.astro';
+
+type Props = {
+  section: Extract<Section, { type: 'comparison' }>;
+  index: number;
+  level?: 1 | 2;
+  locale: Locale;
+};
+const { section, index, level, locale } = Astro.props;
+const headingId = `section-${index}-title`;
+const [featureColumn, ...planColumns] = section.columns;
+const yes = locale === 'id' ? 'Ya' : 'Yes';
+const no = locale === 'id' ? 'Tidak' : 'No';
+---
+
+<section id={section.id} aria-labelledby={headingId} class="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+  <SectionHeading {...section} headingId={headingId} level={level} />
+  <div class="mt-12 overflow-x-auto rounded-xl border">
+    <table class="w-full text-left text-sm">
+      <caption class="sr-only">{section.title}</caption>
+      <thead class="bg-secondary/60">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-semibold">
+            {featureColumn}
+          </th>
+          {planColumns.map((c) => (
+            <th scope="col" class="px-4 py-3 text-center font-semibold">
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {section.rows.map((row) => (
+          <tr>
+            <th scope="row" class="px-4 py-3 font-medium">
+              {row.feature}
+            </th>
+            {row.values.map((value) => (
+              <td class="px-4 py-3 text-center">
+                {value === true ? (
+                  <Icon name="check" class="text-primary mx-auto size-5" label={yes} />
+                ) : value === false ? (
+                  <Icon name="minus" class="text-muted-foreground mx-auto size-5" label={no} />
+                ) : (
+                  value
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

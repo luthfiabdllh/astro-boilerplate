@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import SectionRenderer from '@/components/sections/SectionRenderer.astro';
+import { faqJsonLd, organizationJsonLd } from '@/components/seo/jsonld';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  alternatesOf,
+  entryPath,
+  getSite,
+  splitEntryId,
+  type LegalEntry,
+  type PageEntry,
+} from '@/lib/content';
+
+/**
+ * Every page of the site, from content:
+ * - src/content/pages/<locale>/<slug>.yaml → /<slug>, /<locale>/<slug> (home.yaml → /)
+ * - src/content/legal/<locale>/<slug>.md   → /legal/<slug>, /<locale>/legal/<slug>
+ */
+export const getStaticPaths = (async () => {
+  const pages = await getCollection('pages');
+  const legal = await getCollection('legal');
+  const toParam = (path: string) => path.replace(/^\//, '') || undefined;
+  return [
+    ...pages.map((entry) => ({
+      params: { path: toParam(entryPath('pages', entry.id)) },
+      props: { kind: 'page' as const, entry },
+    })),
+    ...legal.map((entry) => ({
+      params: { path: toParam(entryPath('legal', entry.id)) },
+      props: { kind: 'legal' as const, entry },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = { kind: 'page'; entry: PageEntry } | { kind: 'legal'; entry: LegalEntry };
+
+const props = Astro.props as Props;
+const { locale, slug } = splitEntryId(props.entry.id);
+const site = await getSite(locale);
+const collection = props.kind === 'page' ? 'pages' : 'legal';
+const alternates = await alternatesOf(collection, props.entry.id);
+const isHome = props.kind === 'page' && slug === '';
+
+const jsonLd: Record<string, unknown>[] = [];
+if (isHome) {
+  jsonLd.push(
+    ...organizationJsonLd(site, Astro.site!.origin, new URL(site.logo.src, Astro.site).href),
+  );
+}
+if (props.kind === 'page') {
+  const faq = faqJsonLd(props.entry.data.sections);
+  if (faq) jsonLd.push(faq);
+}
+
+const { Content } = props.kind === 'legal' ? await render(props.entry) : { Content: null };
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+---
+
+<BaseLayout
+  locale={locale}
+  title={isHome ? undefined : props.entry.data.title}
+  description={props.entry.data.description}
+  alternates={alternates}
+  jsonLd={jsonLd}
+  type={props.kind === 'legal' ? 'article' : 'website'}
+>
+  {props.kind === 'page' ? (
+    <SectionRenderer
+      sections={props.entry.data.sections}
+      locale={locale}
+      site={site}
+      pageTitle={props.entry.data.title}
+    />
+  ) : (
+    <article class="prose prose-zinc dark:prose-invert mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <h1>{props.entry.data.title}</h1>
+      <p class="text-muted-foreground text-sm">
+        <time datetime={props.entry.data.updatedAt.toISOString()}>
+          {dateFormat.format(props.entry.data.updatedAt)}
+        </time>
+      </p>
+      {Content && <Content />}
+    </article>
+  )}
+</BaseLayout>

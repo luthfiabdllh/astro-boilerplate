@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { buttonVariants } from '@/components/ui/button';
+import type { Locale } from '@/i18n/config';
+import { localizeHref, type Section } from '@/lib/content';
+
+type Props = { section: Extract<Section, { type: 'hero' }>; locale: Locale };
+const { section, locale } = Astro.props;
+---
+
+<section id={section.id} aria-labelledby="hero-title" class="relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
+    {section.eyebrow && (
+      <p class="bg-accent text-accent-foreground mx-auto inline-flex rounded-full px-3 py-1 text-sm font-medium">
+        {section.eyebrow}
+      </p>
+    )}
+    <h1
+      id="hero-title"
+      class="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-6xl"
+    >
+      {section.title}
+    </h1>
+    <p class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg text-pretty sm:text-xl">
+      {section.subtitle}
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={localizeHref(section.primaryCta.href, locale)}
+        class={buttonVariants({ size: 'lg' })}
+      >
+        {section.primaryCta.label}
+      </a>
+      {section.secondaryCta && (
+        <a
+          href={localizeHref(section.secondaryCta.href, locale)}
+          class={buttonVariants({ size: 'lg', variant: 'outline' })}
+        >
+          {section.secondaryCta.label}
+        </a>
+      )}
+    </div>
+    {section.note && <p class="text-muted-foreground mt-4 text-sm">{section.note}</p>}
+    {section.image && (
+      <div class="bg-card mx-auto mt-16 max-w-5xl rounded-2xl border p-2 shadow-xl">
+        <Image
+          src={section.image}
+          alt={section.imageAlt ?? ''}
+          class="h-auto w-full rounded-xl"
+          loading="eager"
+          fetchpriority="high"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 960px, 100vw"
+        />
+      </div>
+    )}
+  </div>
+</section>

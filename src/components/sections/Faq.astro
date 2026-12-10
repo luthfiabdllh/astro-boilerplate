@@ -1,0 +1,28 @@
+---
+import Icon from '@/components/Icon.astro';
+import type { Section } from '@/lib/content';
+import SectionHeading from './SectionHeading.astro';
+
+type Props = { section: Extract<Section, { type: 'faq' }>; index: number; level?: 1 | 2 };
+const { section, index, level } = Astro.props;
+const headingId = `section-${index}-title`;
+---
+
+<!-- JSON-LD FAQPage is added by the page (components/seo/jsonld.ts) -->
+<section id={section.id} aria-labelledby={headingId} class="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+  <SectionHeading {...section} headingId={headingId} level={level} />
+  <div class="mt-12 divide-y rounded-xl border">
+    {section.items.map((item) => (
+      <details class="group px-6 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+          {item.question}
+          <Icon
+            name="chevron-down"
+            class="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180"
+          />
+        </summary>
+        <p class="text-muted-foreground mt-3 text-sm">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

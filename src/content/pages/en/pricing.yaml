@@ -1,0 +1,60 @@
+# /en/pricing — example of a second page built from sections. Use the same file name in
+# every language so the language links (hreflang) connect.
+title: Pricing
+description: Nimbus plans for small teams up to large organizations. Free 14-day trial, no credit card.
+sections:
+  - type: pricing
+    eyebrow: Pricing
+    title: Plans that grow with your team
+    subtitle: Every plan includes unlimited dashboards and a free 14-day trial.
+    plans:
+      - name: Starter
+        price: $0
+        period: /month
+        description: For small teams getting started.
+        features: [3 users, 1 data source, Unlimited dashboards, 30-day history]
+        cta: { label: Start free, href: '/#contact' }
+      - name: Pro
+        price: $39
+        period: /month
+        description: For fast-moving product teams.
+        features:
+          [
+            15 users,
+            10 data sources,
+            Slack & email alerts,
+            Automatic weekly reports,
+            2-year history,
+          ]
+        cta: { label: Try Pro free, href: '/#contact' }
+        highlighted: true
+        badge: Most popular
+      - name: Enterprise
+        price: Contact us
+        description: For organizations with specific security needs.
+        features: [Unlimited users, SSO & SCIM, 99.9% SLA, Dedicated onboarding]
+        cta: { label: Contact sales, href: '/#contact' }
+    note: Prices exclude VAT.
+
+  - type: comparison
+    title: Compare plans
+    columns: [Feature, Starter, Pro, Enterprise]
+    rows:
+      - { feature: Users, values: ['3', '15', Unlimited] }
+      - { feature: Data sources, values: ['1', '10', Unlimited] }
+      - { feature: Alerts, values: [false, true, true] }
+      - { feature: SSO, values: [false, false, true] }
+      - { feature: SLA, values: [false, false, true] }
+
+  - type: faq
+    title: Pricing questions
+    items:
+      - question: How can I pay?
+        answer: Credit card, or bank transfer (invoice) for annual plans.
+      - question: Is there an annual discount?
+        answer: Yes, paying annually saves two months.
+
+  - type: cta
+    title: Not sure which plan fits?
+    subtitle: We'll help you pick the right one.
+    primaryCta: { label: Talk to us, href: '/#contact' }

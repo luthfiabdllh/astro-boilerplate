@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  /** Id of the <h2>, referenced by the section's aria-labelledby. */
+  headingId: string;
+  align?: 'center' | 'left';
+  /** 1 when this is the first section of a page without a hero. */
+  level?: 1 | 2;
+}
+
+const { eyebrow, title, subtitle, headingId, align = 'center', level = 2 } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+
+<div class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center']}>
+  {eyebrow && <p class="text-primary text-sm font-semibold">{eyebrow}</p>}
+  <Heading id={headingId} class="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+    {title}
+  </Heading>
+  {subtitle && <p class="text-muted-foreground mt-4 text-lg text-pretty">{subtitle}</p>}
+</div>

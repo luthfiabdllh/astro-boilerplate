@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+package-lock.json
+# shadcn/ui primitives stay as generated (upstream-diffable)
+src/components/ui
+CHANGELOG.md

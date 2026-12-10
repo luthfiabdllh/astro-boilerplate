@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { Section } from '@/lib/content';
+import SectionHeading from './SectionHeading.astro';
+
+type Props = { section: Extract<Section, { type: 'testimonials' }>; index: number; level?: 1 | 2 };
+const { section, index, level } = Astro.props;
+const headingId = `section-${index}-title`;
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('');
+---
+
+<section id={section.id} aria-labelledby={headingId} class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <SectionHeading {...section} headingId={headingId} level={level} />
+  <ul class="mt-14 grid gap-6 md:grid-cols-3">
+    {section.items.map((item) => (
+      <li>
+        <figure class="bg-card flex h-full flex-col rounded-xl border p-6">
+          <blockquote class="flex-1 text-pretty">
+            <p>“{item.quote}”</p>
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            {item.avatar ? (
+              <Image src={item.avatar} alt="" class="size-10 rounded-full object-cover" />
+            ) : (
+              <span
+                aria-hidden="true"
+                class="bg-accent text-accent-foreground inline-flex size-10 items-center justify-center rounded-full text-sm font-semibold"
+              >
+                {initials(item.name)}
+              </span>
+            )}
+            <span class="text-sm">
+              <span class="block font-semibold">{item.name}</span>
+              <span class="text-muted-foreground block">
+                {item.role}
+                {item.company && `, ${item.company}`}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

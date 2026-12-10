@@ -1,0 +1,36 @@
+---
+import { localeNames, locales, type Locale } from '@/i18n/config';
+import { localizedPath, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  /** This page in other locales; missing ones link to that locale's home page. */
+  alternates: Partial<Record<Locale, string>>;
+  class?: string;
+}
+
+const { locale, alternates, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+{locales.length > 1 && (
+  <nav aria-label={t('nav.language')} class:list={['flex items-center gap-1 text-sm', className]}>
+    {locales.map((l) => (
+      <a
+        href={alternates[l] ?? localizedPath('/', l)}
+        hreflang={l}
+        lang={l}
+        aria-current={l === locale ? 'true' : undefined}
+        class:list={[
+          'rounded-md px-2 py-1 font-medium uppercase transition-colors',
+          l === locale
+            ? 'bg-secondary text-foreground'
+            : 'text-muted-foreground hover:text-foreground',
+        ]}
+        title={localeNames[l]}
+      >
+        {l}
+      </a>
+    ))}
+  </nav>
+)}

@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '@/i18n/config';
+import { localizedPath } from '@/i18n/utils';
+import { localizeHref, type SiteData } from '@/lib/content';
+
+interface Props {
+  site: SiteData;
+  locale: Locale;
+}
+
+const { site, locale } = Astro.props;
+const year = new Date().getFullYear();
+const platformNames = {
+  linkedin: 'LinkedIn',
+  x: 'X',
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  youtube: 'YouTube',
+  github: 'GitHub',
+} as const;
+---
+
+<footer class="bg-secondary/40 border-t">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_repeat(3,1fr)]">
+    <div class="space-y-4">
+      <a href={localizedPath('/', locale)} class="inline-flex items-center gap-2.5">
+        <Image src={site.logo} alt="" class="size-8" />
+        <span class="text-lg font-bold tracking-tight">{site.name}</span>
+      </a>
+      <p class="text-muted-foreground max-w-xs text-sm">{site.footer.tagline}</p>
+      <address class="text-muted-foreground space-y-1 text-sm not-italic">
+        <a href={`mailto:${site.contact.email}`} class="hover:text-foreground block">
+          {site.contact.email}
+        </a>
+        {site.contact.phone && <span class="block">{site.contact.phone}</span>}
+        {site.contact.address && <span class="block">{site.contact.address}</span>}
+      </address>
+    </div>
+
+    {site.footer.columns.map((column) => (
+      <nav aria-label={column.title}>
+        <h2 class="text-sm font-semibold">{column.title}</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {column.links.map((link) => (
+            <li>
+              <a
+                href={localizeHref(link.href, locale)}
+                class="text-muted-foreground hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    {site.social.length > 0 && (
+      <nav aria-label="Social">
+        <h2 class="text-sm font-semibold">Social</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {site.social.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                rel="noopener noreferrer"
+                target="_blank"
+                class="text-muted-foreground hover:text-foreground"
+              >
+                {platformNames[s.platform]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+
+  <div class="border-t">
+    <div class="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>
+        © {year} {site.name}
+      </p>
+      <ul class="flex flex-wrap gap-4">
+        {site.footer.legal.map((link) => (
+          <li>
+            <a href={localizeHref(link.href, locale)} class="hover:text-foreground">
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <slot name="legal-extra" />
+      </ul>
+    </div>
+  </div>
+</footer>

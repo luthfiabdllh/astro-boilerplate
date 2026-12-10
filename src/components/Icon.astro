@@ -1,0 +1,33 @@
+---
+import { iconNode } from '@/lib/icons';
+
+interface Props {
+  /** Lucide icon name in kebab-case (lucide.dev/icons). */
+  name: string;
+  class?: string;
+  /** Accessible name; omit for decorative icons. */
+  label?: string;
+}
+
+const { name, class: className = 'size-5', label } = Astro.props;
+const children = iconNode(name);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+>
+  {children.map(([tag, attrs]) => {
+    const Tag = tag;
+    return <Tag {...attrs} />;
+  })}
+</svg>

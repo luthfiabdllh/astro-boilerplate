@@ -1,0 +1,62 @@
+---
+import type { Locale } from '@/i18n/config';
+import type { Section, SiteData } from '@/lib/content';
+import CaseStudies from './CaseStudies.astro';
+import Comparison from './Comparison.astro';
+import Contact from './Contact.astro';
+import Cta from './Cta.astro';
+import Faq from './Faq.astro';
+import Features from './Features.astro';
+import Hero from './Hero.astro';
+import Logos from './Logos.astro';
+import Pricing from './Pricing.astro';
+import Stats from './Stats.astro';
+import Testimonials from './Testimonials.astro';
+
+/**
+ * Renders a page's sections in order. Add a section type: schema in
+ * src/content.config.ts → component here → a case below.
+ */
+interface Props {
+  sections: Section[];
+  locale: Locale;
+  site: SiteData;
+  /** Page title, used as a visually hidden <h1> when the page has no heading to promote. */
+  pageTitle: string;
+}
+
+const { sections, locale, site, pageTitle } = Astro.props;
+const first = sections[0];
+// Exactly one <h1> per page: the hero's, or else the first section's heading
+const promotesHeading = first && !['hero', 'logos', 'stats'].includes(first.type);
+const needsHiddenH1 = first && ['logos', 'stats'].includes(first.type);
+---
+
+{needsHiddenH1 && <h1 class="sr-only">{pageTitle}</h1>}
+{sections.map((section, index) => {
+  const level = index === 0 && promotesHeading ? 1 : 2;
+  switch (section.type) {
+    case 'hero':
+      return <Hero section={section} locale={locale} />;
+    case 'logos':
+      return <Logos section={section} index={index} />;
+    case 'features':
+      return <Features section={section} index={index} level={level} />;
+    case 'stats':
+      return <Stats section={section} index={index} />;
+    case 'testimonials':
+      return <Testimonials section={section} index={index} level={level} />;
+    case 'caseStudies':
+      return <CaseStudies section={section} index={index} level={level} locale={locale} />;
+    case 'pricing':
+      return <Pricing section={section} index={index} level={level} locale={locale} />;
+    case 'comparison':
+      return <Comparison section={section} index={index} level={level} locale={locale} />;
+    case 'faq':
+      return <Faq section={section} index={index} level={level} />;
+    case 'cta':
+      return <Cta section={section} index={index} level={level} locale={locale} />;
+    case 'contact':
+      return <Contact section={section} index={index} level={level} site={site} />;
+  }
+})}

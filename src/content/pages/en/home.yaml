@@ -1,0 +1,113 @@
+# Home page (/en/). Section order = order on the page. Section types: see src/content.config.ts.
+title: Product analytics for the whole team
+description: Nimbus turns product data into dashboards the whole team understands — no SQL. Try it free for 14 days.
+sections:
+  - type: hero
+    eyebrow: New — automatic reports every Monday
+    title: Product analytics the whole team understands
+    subtitle: Connect your database in five minutes. Nimbus builds dashboards, metrics and alerts — no SQL, no waiting for the data team.
+    primaryCta: { label: Start your free trial, href: '#contact' }
+    secondaryCta: { label: See pricing, href: /pricing }
+    note: No credit card required. Cancel anytime.
+    image: ../../../assets/illustrations/dashboard.svg
+    imageAlt: The Nimbus dashboard showing a user growth chart
+
+  - type: logos
+    title: Trusted by product teams across industries
+    items:
+      - { name: Acme, logo: ../../../assets/logos/acme.svg }
+      - { name: Globex, logo: ../../../assets/logos/globex.svg }
+      - { name: Initech, logo: ../../../assets/logos/initech.svg }
+      - { name: Umbrella, logo: ../../../assets/logos/umbrella.svg }
+      - { name: Hooli, logo: ../../../assets/logos/hooli.svg }
+
+  - type: features
+    id: features
+    eyebrow: Features
+    title: Everything you need to understand your users
+    subtitle: From raw data to decisions, without messy spreadsheets.
+    items:
+      - icon: plug-zap
+        title: Connected in 5 minutes
+        description: PostgreSQL, MySQL, BigQuery and 30+ other sources. Your data stays on your servers.
+      - icon: layout-dashboard
+        title: No-code dashboards
+        description: Drag metrics, pick a chart, share a link. Everyone sees the same numbers.
+      - icon: bell-ring
+        title: Smart alerts
+        description: Hear about it in Slack or email when a key metric moves unusually.
+      - icon: users
+        title: User segments
+        description: Compare cohorts, plans or countries in one click.
+      - icon: shield-check
+        title: Secure by default
+        description: SSO, roles and permissions, and encryption in transit and at rest.
+      - icon: file-bar-chart
+        title: Automatic reports
+        description: A weekly summary lands in your team's inbox every Monday morning.
+
+  - type: stats
+    title: Measurable results
+    items:
+      - { value: '2,000+', label: Active teams }
+      - { value: '5 min', label: Average setup time }
+      - { value: '99.9%', label: Uptime, last 12 months }
+      - { value: '4.8/5', label: Customer rating }
+
+  - type: testimonials
+    id: customers
+    eyebrow: Customers
+    title: Loved by product teams and their leaders
+    items:
+      - quote: Our weekly meeting now starts from the Nimbus dashboard, not from arguing about which number is right.
+        name: Rina Pratama
+        role: Head of Product
+        company: Acme
+      - quote: The five-minute setup is not a marketing claim. We had a retention dashboard on day one.
+        name: Budi Santoso
+        role: CTO
+        company: Globex
+      - quote: The automatic alerts caught a conversion drop before customers complained.
+        name: Sari Wijaya
+        role: Growth Lead
+        company: Initech
+
+  - type: caseStudies
+    eyebrow: Case studies
+    title: Real impact within weeks
+    items:
+      - company: Acme
+        summary: Replaced 40 manual spreadsheets with one shared dashboard for sales and product.
+        metric: { value: '-12 hrs', label: manual work per week }
+      - company: Globex
+        summary: Found the onboarding step where users dropped off, then fixed it.
+        metric: { value: '+23%', label: new user activation }
+      - company: Hooli
+        summary: Gave the support team customer data without opening database access.
+        metric: { value: '3x', label: faster ticket replies }
+
+  - type: faq
+    id: faq
+    eyebrow: FAQ
+    title: Frequently asked questions
+    items:
+      - question: Is my data copied to Nimbus servers?
+        answer: No. Nimbus queries your database directly and stores only the aggregated results for dashboards.
+      - question: How long is the free trial?
+        answer: 14 days with every Pro feature, no credit card required.
+      - question: Can I cancel anytime?
+        answer: Yes. Monthly subscriptions can be cancelled anytime from the settings page.
+      - question: Do you have a plan for large organizations?
+        answer: Yes. Enterprise includes SSO, an SLA and dedicated onboarding — contact us for a quote.
+
+  - type: cta
+    title: Ready to understand your users?
+    subtitle: Start free today — your first dashboard is ready before your coffee gets cold.
+    primaryCta: { label: Start free, href: '#contact' }
+    secondaryCta: { label: Compare plans, href: /pricing }
+
+  - type: contact
+    id: contact
+    eyebrow: Contact
+    title: Talk to our team
+    subtitle: Tell us what you need — we reply within one business day.

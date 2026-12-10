@@ -1,0 +1,113 @@
+# Beranda (/). Urutan section = urutan di halaman. Jenis section: lihat src/content.config.ts.
+title: Analitik produk untuk seluruh tim
+description: Nimbus mengubah data produk menjadi dasbor yang dipahami seluruh tim — tanpa SQL. Coba gratis 14 hari.
+sections:
+  - type: hero
+    eyebrow: Baru — laporan otomatis setiap Senin
+    title: Analitik produk yang dipahami seluruh tim
+    subtitle: Hubungkan database Anda dalam lima menit. Nimbus menyusun dasbor, metrik, dan peringatan — tanpa SQL dan tanpa menunggu tim data.
+    primaryCta: { label: Coba gratis 14 hari, href: '#kontak' }
+    secondaryCta: { label: Lihat harga, href: /pricing }
+    note: Tanpa kartu kredit. Batalkan kapan saja.
+    image: ../../../assets/illustrations/dashboard.svg
+    imageAlt: Tampilan dasbor Nimbus dengan grafik pertumbuhan pengguna
+
+  - type: logos
+    title: Dipercaya tim produk di berbagai industri
+    items:
+      - { name: Acme, logo: ../../../assets/logos/acme.svg }
+      - { name: Globex, logo: ../../../assets/logos/globex.svg }
+      - { name: Initech, logo: ../../../assets/logos/initech.svg }
+      - { name: Umbrella, logo: ../../../assets/logos/umbrella.svg }
+      - { name: Hooli, logo: ../../../assets/logos/hooli.svg }
+
+  - type: features
+    id: fitur
+    eyebrow: Fitur
+    title: Semua yang dibutuhkan untuk memahami pengguna
+    subtitle: Dari data mentah ke keputusan, tanpa spreadsheet berantakan.
+    items:
+      - icon: plug-zap
+        title: Terhubung dalam 5 menit
+        description: PostgreSQL, MySQL, BigQuery, dan 30+ sumber lain. Data tetap di server Anda.
+      - icon: layout-dashboard
+        title: Dasbor tanpa kode
+        description: Seret metrik, pilih grafik, bagikan tautan. Semua orang melihat angka yang sama.
+      - icon: bell-ring
+        title: Peringatan cerdas
+        description: Dapat kabar di Slack atau email saat metrik penting naik atau turun tidak wajar.
+      - icon: users
+        title: Segmentasi pengguna
+        description: Bandingkan kohort, paket, atau negara dalam satu klik.
+      - icon: shield-check
+        title: Aman sejak awal
+        description: SSO, peran dan izin, serta enkripsi data saat transit dan tersimpan.
+      - icon: file-bar-chart
+        title: Laporan otomatis
+        description: Ringkasan mingguan terkirim ke inbox tim setiap Senin pagi.
+
+  - type: stats
+    title: Hasil yang terukur
+    items:
+      - { value: '2.000+', label: Tim aktif }
+      - { value: '5 menit', label: Rata-rata waktu setup }
+      - { value: '99,9%', label: Uptime 12 bulan terakhir }
+      - { value: '4,8/5', label: Rating pelanggan }
+
+  - type: testimonials
+    id: pelanggan
+    eyebrow: Pelanggan
+    title: Disukai tim produk dan pemimpinnya
+    items:
+      - quote: Rapat mingguan kami kini dimulai dari dasbor Nimbus, bukan dari perdebatan soal angka mana yang benar.
+        name: Rina Pratama
+        role: Head of Product
+        company: Acme
+      - quote: Setup lima menit itu bukan klaim marketing. Hari pertama kami sudah punya dasbor retensi.
+        name: Budi Santoso
+        role: CTO
+        company: Globex
+      - quote: Peringatan otomatisnya menangkap penurunan konversi sebelum pelanggan mengeluh.
+        name: Sari Wijaya
+        role: Growth Lead
+        company: Initech
+
+  - type: caseStudies
+    eyebrow: Studi kasus
+    title: Dampak nyata dalam hitungan minggu
+    items:
+      - company: Acme
+        summary: Mengganti 40 spreadsheet manual dengan satu dasbor bersama untuk tim penjualan dan produk.
+        metric: { value: '-12 jam', label: kerja manual per minggu }
+      - company: Globex
+        summary: Menemukan langkah onboarding yang membuat pengguna berhenti, lalu memperbaikinya.
+        metric: { value: '+23%', label: aktivasi pengguna baru }
+      - company: Hooli
+        summary: Memberi tim support akses data pelanggan tanpa membuka akses database.
+        metric: { value: '3x', label: lebih cepat menjawab tiket }
+
+  - type: faq
+    id: faq
+    eyebrow: FAQ
+    title: Pertanyaan yang sering diajukan
+    items:
+      - question: Apakah data saya disalin ke server Nimbus?
+        answer: Tidak. Nimbus menjalankan kueri langsung ke database Anda dan hanya menyimpan hasil agregat untuk dasbor.
+      - question: Berapa lama masa coba gratis?
+        answer: 14 hari dengan semua fitur paket Pro, tanpa kartu kredit.
+      - question: Bisakah saya membatalkan kapan saja?
+        answer: Bisa. Langganan bulanan dapat dibatalkan kapan saja dari halaman pengaturan.
+      - question: Apakah tersedia paket untuk organisasi besar?
+        answer: Ya. Paket Enterprise mencakup SSO, SLA, dan pendampingan khusus — hubungi kami untuk penawaran.
+
+  - type: cta
+    title: Siap memahami pengguna Anda?
+    subtitle: Mulai gratis hari ini — dasbor pertama Anda siap sebelum kopi dingin.
+    primaryCta: { label: Coba gratis, href: '#kontak' }
+    secondaryCta: { label: Bandingkan paket, href: /pricing }
+
+  - type: contact
+    id: kontak
+    eyebrow: Kontak
+    title: Bicara dengan tim kami
+    subtitle: Ceritakan kebutuhan Anda — kami membalas dalam satu hari kerja.

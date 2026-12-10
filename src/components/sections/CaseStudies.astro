@@ -1,0 +1,38 @@
+---
+import type { Locale } from '@/i18n/config';
+import { localizeHref, type Section } from '@/lib/content';
+import SectionHeading from './SectionHeading.astro';
+
+type Props = {
+  section: Extract<Section, { type: 'caseStudies' }>;
+  index: number;
+  level?: 1 | 2;
+  locale: Locale;
+};
+const { section, index, level, locale } = Astro.props;
+const headingId = `section-${index}-title`;
+---
+
+<section id={section.id} aria-labelledby={headingId} class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <SectionHeading {...section} headingId={headingId} level={level} />
+  <ul class="mt-14 grid gap-6 md:grid-cols-3">
+    {section.items.map((item) => (
+      <li class="bg-card flex flex-col rounded-xl border p-6">
+        <h3 class="font-semibold">
+          {item.href ? (
+            <a href={localizeHref(item.href, locale)} class="hover:underline">
+              {item.company}
+            </a>
+          ) : (
+            item.company
+          )}
+        </h3>
+        <p class="text-muted-foreground mt-2 flex-1 text-sm">{item.summary}</p>
+        <p class="mt-6 border-t pt-4">
+          <span class="text-primary block text-3xl font-bold">{item.metric.value}</span>
+          <span class="text-muted-foreground text-sm">{item.metric.label}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>

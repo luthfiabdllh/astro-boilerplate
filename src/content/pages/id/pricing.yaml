@@ -1,0 +1,60 @@
+# /pricing — contoh halaman kedua dari page builder. Gunakan nama file yang sama di setiap bahasa
+# agar tautan bahasa (hreflang) saling terhubung.
+title: Harga
+description: Paket Nimbus untuk tim kecil hingga organisasi besar. Coba gratis 14 hari, tanpa kartu kredit.
+sections:
+  - type: pricing
+    eyebrow: Harga
+    title: Paket yang tumbuh bersama tim Anda
+    subtitle: Semua paket termasuk dasbor tanpa batas dan coba gratis 14 hari.
+    plans:
+      - name: Starter
+        price: Rp0
+        period: /bulan
+        description: Untuk tim kecil yang baru mulai.
+        features: [3 pengguna, 1 sumber data, Dasbor tanpa batas, Riwayat 30 hari]
+        cta: { label: Mulai gratis, href: '/#kontak' }
+      - name: Pro
+        price: Rp490rb
+        period: /bulan
+        description: Untuk tim produk yang bergerak cepat.
+        features:
+          [
+            15 pengguna,
+            10 sumber data,
+            Peringatan Slack & email,
+            Laporan mingguan otomatis,
+            Riwayat 2 tahun,
+          ]
+        cta: { label: Coba Pro gratis, href: '/#kontak' }
+        highlighted: true
+        badge: Paling populer
+      - name: Enterprise
+        price: Hubungi kami
+        description: Untuk organisasi dengan kebutuhan keamanan khusus.
+        features: [Pengguna tanpa batas, SSO & SCIM, SLA 99, 9%, Pendampingan khusus]
+        cta: { label: Hubungi penjualan, href: '/#kontak' }
+    note: Harga belum termasuk PPN.
+
+  - type: comparison
+    title: Bandingkan paket
+    columns: [Fitur, Starter, Pro, Enterprise]
+    rows:
+      - { feature: Pengguna, values: ['3', '15', Tanpa batas] }
+      - { feature: Sumber data, values: ['1', '10', Tanpa batas] }
+      - { feature: Peringatan, values: [false, true, true] }
+      - { feature: SSO, values: [false, false, true] }
+      - { feature: SLA, values: [false, false, true] }
+
+  - type: faq
+    title: Pertanyaan seputar harga
+    items:
+      - question: Bagaimana cara pembayaran?
+        answer: Kartu kredit atau transfer bank (invoice) untuk paket tahunan.
+      - question: Apakah ada diskon tahunan?
+        answer: Ya, bayar tahunan hemat dua bulan.
+
+  - type: cta
+    title: Masih ragu memilih paket?
+    subtitle: Kami bantu memilih yang paling sesuai.
+    primaryCta: { label: Bicara dengan kami, href: '/#kontak' }

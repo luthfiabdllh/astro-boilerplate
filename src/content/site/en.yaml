@@ -1,0 +1,35 @@
+# Site data (English). Image paths are relative to this file.
+name: Nimbus
+description: Nimbus turns your product data into dashboards the whole team understands — no SQL, no waiting for the data team.
+logo: ../../assets/brand/logo.svg
+titleTemplate: '%s — Nimbus'
+ogImage: ../../assets/brand/og.png # 1200×630; source: og.svg
+nav:
+  - { label: Features, href: '/#features' }
+  - { label: Pricing, href: /pricing }
+  - { label: Customers, href: '/#customers' }
+  - { label: FAQ, href: '/#faq' }
+navCta: { label: Contact us, href: '/#contact' }
+footer:
+  tagline: Product analytics the whole team understands.
+  columns:
+    - title: Product
+      links:
+        - { label: Features, href: '/#features' }
+        - { label: Pricing, href: /pricing }
+        - { label: FAQ, href: '/#faq' }
+    - title: Company
+      links:
+        - { label: Customers, href: '/#customers' }
+        - { label: Contact, href: '/#contact' }
+  legal:
+    - { label: Privacy policy, href: /legal/privacy }
+    - { label: Terms of service, href: /legal/terms }
+contact:
+  email: hello@nimbus.example
+  phone: '+62 21 0000 0000'
+  address: Jakarta, Indonesia
+social:
+  - { platform: linkedin, url: 'https://www.linkedin.com/company/example' }
+  - { platform: x, url: 'https://x.com/example' }
+  - { platform: github, url: 'https://github.com/example' }

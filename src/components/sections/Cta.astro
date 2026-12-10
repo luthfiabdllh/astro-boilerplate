@@ -1,0 +1,42 @@
+---
+import { buttonVariants } from '@/components/ui/button';
+import type { Locale } from '@/i18n/config';
+import { localizeHref, type Section } from '@/lib/content';
+
+type Props = {
+  section: Extract<Section, { type: 'cta' }>;
+  index: number;
+  level?: 1 | 2;
+  locale: Locale;
+};
+const { section, index, level = 2, locale } = Astro.props;
+const headingId = `section-${index}-title`;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+
+<section id={section.id} aria-labelledby={headingId} class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <div class="bg-primary text-primary-foreground rounded-3xl px-6 py-16 text-center sm:px-16">
+    <Heading id={headingId} class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+      {section.title}
+    </Heading>
+    {section.subtitle && (
+      <p class="mx-auto mt-4 max-w-2xl text-lg opacity-90">{section.subtitle}</p>
+    )}
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={localizeHref(section.primaryCta.href, locale)}
+        class={buttonVariants({ size: 'lg', variant: 'secondary' })}
+      >
+        {section.primaryCta.label}
+      </a>
+      {section.secondaryCta && (
+        <a
+          href={localizeHref(section.secondaryCta.href, locale)}
+          class="inline-flex h-10 items-center rounded-md px-4 font-medium underline-offset-4 hover:underline"
+        >
+          {section.secondaryCta.label}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

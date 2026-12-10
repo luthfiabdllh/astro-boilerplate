@@ -1,0 +1,23 @@
+---
+import type { Section } from '@/lib/content';
+
+type Props = { section: Extract<Section, { type: 'stats' }>; index: number };
+const { section, index } = Astro.props;
+const headingId = `section-${index}-title`;
+---
+
+<section id={section.id} aria-labelledby={headingId} class="bg-secondary/50 border-y">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 id={headingId} class="sr-only">
+      {section.title}
+    </h2>
+    <dl class="grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
+      {section.items.map((item) => (
+        <div class="flex flex-col-reverse gap-1">
+          <dt class="text-muted-foreground text-sm">{item.label}</dt>
+          <dd class="text-3xl font-bold tracking-tight sm:text-4xl">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
