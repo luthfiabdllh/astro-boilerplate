@@ -20,6 +20,9 @@ export default defineConfig({
   // routes with `export const prerender = false` (/health) run on the server.
   output: 'static',
   adapter: node({ mode: 'standalone' }),
+  // One URL per page, without a trailing slash (`/pricing`, `/en`): links,
+  // canonical, hreflang and the sitemap all use it; `/pricing/` redirects.
+  trailingSlash: 'never',
 
   i18n: {
     defaultLocale,

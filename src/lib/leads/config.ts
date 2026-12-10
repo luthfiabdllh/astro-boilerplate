@@ -24,9 +24,40 @@ function required(value: string | undefined, name: string, destination: string):
   return value;
 }
 
+export interface LeadEnv {
+  LEAD_DESTINATIONS: string;
+  SMTP_URL?: string;
+  SMTP_STARTTLS?: 'required' | 'opportunistic';
+  LEAD_EMAIL_FROM?: string;
+  LEAD_EMAIL_TO?: string;
+  LEAD_WEBHOOK_URL?: string;
+  LEAD_WEBHOOK_SECRET?: string;
+  LEAD_WEBHOOK_FORMAT: 'json' | 'slack';
+  NEST_API_URL?: string;
+  LEADS_API_KEY?: string;
+}
+
 /** Destinations from LEAD_DESTINATIONS (comma-separated), validated once. */
 export function destinationsFromEnv(siteName: string): LeadDestination[] {
-  const names = LEAD_DESTINATIONS.split(',')
+  return buildDestinations(
+    {
+      LEAD_DESTINATIONS,
+      SMTP_URL,
+      SMTP_STARTTLS,
+      LEAD_EMAIL_FROM,
+      LEAD_EMAIL_TO,
+      LEAD_WEBHOOK_URL,
+      LEAD_WEBHOOK_SECRET,
+      LEAD_WEBHOOK_FORMAT,
+      NEST_API_URL,
+      LEADS_API_KEY,
+    },
+    siteName,
+  );
+}
+
+export function buildDestinations(env: LeadEnv, siteName: string): LeadDestination[] {
+  const names = env.LEAD_DESTINATIONS.split(',')
     .map((name) => name.trim())
     .filter(Boolean);
   if (names.length === 0) throw new Error('LEAD_DESTINATIONS is empty');
@@ -35,25 +66,27 @@ export function destinationsFromEnv(siteName: string): LeadDestination[] {
     switch (name as (typeof KNOWN)[number]) {
       case 'log':
         return logDestination();
-      case 'email':
+      case 'email': {
+        const smtpUrl = required(env.SMTP_URL, 'SMTP_URL', name);
         return emailDestination({
-          smtpUrl: required(SMTP_URL, 'SMTP_URL', name),
-          to: required(LEAD_EMAIL_TO, 'LEAD_EMAIL_TO', name),
-          from: LEAD_EMAIL_FROM ?? `${siteName} <no-reply@${new URL(SMTP_URL!).hostname}>`,
-          startTls: SMTP_STARTTLS,
+          smtpUrl,
+          to: required(env.LEAD_EMAIL_TO, 'LEAD_EMAIL_TO', name),
+          from: env.LEAD_EMAIL_FROM ?? `${siteName} <no-reply@${new URL(smtpUrl).hostname}>`,
+          startTls: env.SMTP_STARTTLS,
           siteName,
         });
+      }
       case 'webhook':
         return webhookDestination({
-          url: required(LEAD_WEBHOOK_URL, 'LEAD_WEBHOOK_URL', name),
-          format: LEAD_WEBHOOK_FORMAT,
-          secret: LEAD_WEBHOOK_SECRET,
+          url: required(env.LEAD_WEBHOOK_URL, 'LEAD_WEBHOOK_URL', name),
+          format: env.LEAD_WEBHOOK_FORMAT,
+          secret: env.LEAD_WEBHOOK_SECRET,
           siteName,
         });
       case 'nest':
         return nestDestination({
-          apiUrl: required(NEST_API_URL, 'NEST_API_URL', name),
-          apiKey: required(LEADS_API_KEY, 'LEADS_API_KEY', name),
+          apiUrl: required(env.NEST_API_URL, 'NEST_API_URL', name),
+          apiKey: required(env.LEADS_API_KEY, 'LEADS_API_KEY', name),
         });
       default:
         throw new Error(`Unknown lead destination "${name}" (use: ${KNOWN.join(', ')})`);

@@ -10,6 +10,8 @@ type Props = {
   locale: Locale;
 };
 const { section, index, level, locale } = Astro.props;
+// One level below the section heading (h1 when the section opens the page)
+const ItemHeading = level === 1 ? 'h2' : 'h3';
 const headingId = `section-${index}-title`;
 ---
 
@@ -18,7 +20,7 @@ const headingId = `section-${index}-title`;
   <ul class="mt-14 grid gap-6 md:grid-cols-3">
     {section.items.map((item) => (
       <li class="bg-card flex flex-col rounded-xl border p-6">
-        <h3 class="font-semibold">
+        <ItemHeading class="font-semibold">
           {item.href ? (
             <a href={localizeHref(item.href, locale)} class="hover:underline">
               {item.company}
@@ -26,7 +28,7 @@ const headingId = `section-${index}-title`;
           ) : (
             item.company
           )}
-        </h3>
+        </ItemHeading>
         <p class="text-muted-foreground mt-2 flex-1 text-sm">{item.summary}</p>
         <p class="mt-6 border-t pt-4">
           <span class="text-primary block text-3xl font-bold">{item.metric.value}</span>

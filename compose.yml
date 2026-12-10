@@ -1,0 +1,35 @@
+# Local services for trying the lead form's destinations.
+#
+#   docker compose up -d mailpit
+#     → `npm run dev` with LEAD_DESTINATIONS=log,email and
+#       SMTP_URL=smtp://localhost:1026 — emails at http://localhost:8026
+#
+#   docker compose --profile site up --build
+#     → the production image at http://localhost:4321, sending to Mailpit
+#
+# Ports 1026/8026 so it can run next to nest-boilerplate's Mailpit (1025/8025).
+
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1026:1025' # SMTP
+      - '8026:8025' # Web UI → http://localhost:8026
+
+  site:
+    profiles: [site]
+    build:
+      context: .
+      args:
+        SITE_URL: http://localhost:4321
+        APP_VERSION: local
+    ports:
+      - '4321:4321'
+    environment:
+      LEAD_DESTINATIONS: log,email
+      SMTP_URL: smtp://mailpit:1025
+      # Mailpit has no TLS; never use this towards a real SMTP server
+      SMTP_STARTTLS: opportunistic
+      LEAD_EMAIL_TO: sales@example.test
+    depends_on:
+      - mailpit

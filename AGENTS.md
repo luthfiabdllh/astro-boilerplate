@@ -5,10 +5,12 @@ Astro 7 **landing page template**. Pages are prerendered to static HTML; only th
 ## Definition of done
 
 ```bash
-npm run lint && npm run format:check && npm run check && npm run build
+npm run lint && npm run format:check && npm run check && npm test && npm run build
 ```
 
-(Tests and Lighthouse are added in phase A5 and become part of this list.)
+- Also run `npm run test:e2e` when touching pages, layouts, sections, the form, the consent banner, routing or `astro.config.ts` (first time: `npx playwright install chromium`).
+- Also run `npm run build && npm run lighthouse` when adding scripts, fonts, images or islands (thresholds in `lighthouserc.json`).
+- Also run `docker build .` when touching the `Dockerfile` or moving dependencies.
 
 ## Runtime
 
@@ -20,6 +22,7 @@ npm run lint && npm run format:check && npm run check && npm run build
 
 - `src/i18n/config.ts` is the single source of the languages (also read by `astro.config.ts`). Interface strings live in `src/i18n/ui.ts`; page copy lives in content collections.
 - Links between pages go through `localizedPath()`; never hard-code `/en/...`.
+- **URLs have no trailing slash** (`trailingSlash: 'never'`): `/pricing`, `/en`. Canonical, hreflang and the sitemap use that form; `/pricing/` redirects. Never write links ending in `/` (except the root).
 - `src/components/ui/` holds shadcn primitives: keep them as generated (excluded from lint/format); add new ones with `npx shadcn@latest add <name>`.
 - **Astro components first.** Use React (`client:*` islands) only for interactive parts (the lead form, dialogs). Sections ship zero JavaScript.
 
@@ -51,9 +54,28 @@ npm run lint && npm run format:check && npm run check && npm run build
 - `ANALYTICS_PROVIDER` (build time): `none` | `plausible` | `umami` (cookie-free, loaded directly) | `ga4` (loaded **only after consent**: `ConsentBanner.astro`, Accept/Decline equally prominent, choice in `localStorage`, "Cookie settings" in the footer). Nothing loads in `astro dev`.
 - Conversions: the form dispatches `lead:submitted` → `generate_lead` (GA4), `Lead` (Plausible), `lead_submitted` (Umami) in `Analytics.astro`.
 
+## Testing
+
+- **Vitest** (`src/**/*.test.ts`, globals on, config via Astro's `getViteConfig`): pure logic — lead schema, rate limit, delivery, destinations (fake `fetch` / SMTP transport), `buildDestinations()`, i18n, content parity across locales. Keep server code testable by passing values in (`buildDestinations(env)`) — in Vitest, `astro:env` does not see `process.env` and `getCollection()` is empty.
+- **Playwright** (`e2e/`, smoke only, < 1 min): runs against the production build (`playwright.config.ts` builds with GA4 and a fake id, `LEAD_DESTINATIONS=log`). The `e2e/fixtures.ts` `page` declines analytics up front and intercepts every Google request; `test.use({ freshVisitor: true })` shows the banner. Tests tagged `@mobile` run only in the `mobile` project.
+- **Lighthouse CI** on the default build (no analytics): home id/en and pricing.
+
 ## E2E selectors (contract)
 
-Form fields by label (`Nama`/`Name`, `Email kerja`/`Work email`, `Pesan`/`Message`, the consent checkbox), the form by its section heading, `[data-testid=contact-success]`, `[data-testid=contact-error]`, the menu button `#mobile-menu-button`, the consent region (`Cookie analitik` / `Analytics cookies`) and `[data-consent-open]`.
+Used by `e2e/` (and any external regression suite): do not rename without flagging it.
+
+| Area    | Selectors                                                                                                                                                                                                                                                                  |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form    | fields by label (`Nama`/`Name`, `Email kerja`/`Work email`, `Pesan`/`Message`, the consent checkbox), the form by its section heading, button `Kirim pesan`/`Send message`, `[data-testid=contact-success]`, `[data-testid=contact-error]`, honeypot `input[name=website]` |
+| Layout  | `#mobile-menu-button`, navigation `Mobile`, language navigation `Bahasa`/`Language` with links named `Bahasa Indonesia` / `English`, section ids from content (`#kontak`, `#contact`, `#fitur`, `#features`)                                                               |
+| Consent | region `Cookie analitik` / `Analytics cookies`, `[data-consent=granted]`, `[data-consent=denied]`, `[data-consent-open]`, storage key `analytics-consent`                                                                                                                  |
+| Ops     | `/health` → `{ status, version }`                                                                                                                                                                                                                                          |
+
+## Docker & dependencies
+
+- One image per site/environment: client env values are build args (`Dockerfile`, `release.yml` repository variables); server values come from the container environment.
+- The runtime image installs `dependencies` only. Anything the server imports at runtime (Action code, `/health`, adapters) belongs in `dependencies`; build-only packages (React, Tailwind, Lucide, shadcn/Radix, `@astrojs/react`, `@astrojs/sitemap`) stay in `devDependencies`. After moving one, run `docker build .` and submit the form against the container.
+- `@playwright/test` is pinned exactly, same version as next-boilerplate and Playwright-Boilerplate.
 
 ## Astro 7 notes
 

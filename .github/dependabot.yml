@@ -1,0 +1,44 @@
+version: 2
+updates:
+  # npm: weekly, minor/patch grouped; majors get their own PRs
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+        update-types: [minor, patch]
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+        update-types: [minor, patch]
+      lint:
+        patterns: ['eslint', 'eslint-*', '@eslint/*', 'typescript-eslint', 'prettier', 'prettier-*']
+        update-types: [minor, patch]
+      # Pinned exact: bump together with next-boilerplate and Playwright-Boilerplate (one browser set)
+      playwright:
+        patterns: ['@playwright/test']
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @types/node follows the Node major in .nvmrc
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # Held at 6.0.x until typescript-eslint supports 7 (same as the other templates)
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # The Node major follows .nvmrc
+      - dependency-name: node
+        update-types: [version-update:semver-major]

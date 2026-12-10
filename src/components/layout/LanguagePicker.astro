@@ -29,7 +29,8 @@ const t = useTranslations(locale);
         ]}
         title={localeNames[l]}
       >
-        {l}
+        <span aria-hidden="true">{l}</span>
+        <span class="sr-only">{localeNames[l]}</span>
       </a>
     ))}
   </nav>

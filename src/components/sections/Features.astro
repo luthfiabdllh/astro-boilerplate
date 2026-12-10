@@ -5,6 +5,8 @@ import SectionHeading from './SectionHeading.astro';
 
 type Props = { section: Extract<Section, { type: 'features' }>; index: number; level?: 1 | 2 };
 const { section, index, level } = Astro.props;
+// One level below the section heading (h1 when the section opens the page)
+const ItemHeading = level === 1 ? 'h2' : 'h3';
 const headingId = `section-${index}-title`;
 ---
 
@@ -16,7 +18,7 @@ const headingId = `section-${index}-title`;
         <span class="bg-accent text-accent-foreground inline-flex size-10 items-center justify-center rounded-lg">
           <Icon name={item.icon} />
         </span>
-        <h3 class="mt-4 font-semibold">{item.title}</h3>
+        <ItemHeading class="mt-4 font-semibold">{item.title}</ItemHeading>
         <p class="text-muted-foreground mt-2 text-sm">{item.description}</p>
       </li>
     ))}
